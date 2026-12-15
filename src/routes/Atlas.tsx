@@ -145,7 +145,7 @@ const AtlasPage = () => {
           selectedGridSquare={gridSquareId}
           colours={data.dataCollectionGroup.experimentTypeName === "CLEM" ? colours : null}
         />
-        {["Tomography", "Lamella Tomography", "Soft X-Ray Tomography"].includes(
+        {["Tomography", "Lamella Tomography", "Soft X-Ray Tomography", "FIB"].includes(
           data.dataCollectionGroup.experimentTypeName!
         ) ? (
           <SearchMap gridSquare={selectedGridSquare} scalingFactor={scalingFactor}/>
