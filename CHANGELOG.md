@@ -6,6 +6,12 @@
 
 - Add ROI/tiles selector
 
+## v1.40.3 (15/12/2026)
+
+**Changed**
+
+- Display atlas for FIB
+
 ## v1.40.2 (23/11/2026)
 
 **Added**
