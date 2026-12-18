@@ -1,4 +1,4 @@
-import { Button, Checkbox, Divider, Heading, HStack, Link, VStack } from "@chakra-ui/react";
+import { Button, ButtonGroup, Checkbox, Divider, Heading, HStack, Link, VStack } from "@chakra-ui/react";
 import { Atlas } from "components/atlas/Atlas";
 import { CopyAtlasPathButton } from "components/atlas/CopyAtlasPathButton";
 import { GridSquare } from "components/atlas/GridSquare";
@@ -25,6 +25,8 @@ const AtlasPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const data = useLoaderData() as AtlasResponse;
   const [colours, setColours] = useState(getAvailableColours(data.atlas));
+
+  const atlasType = searchParams.get("atlasType") ?? "ROI";
 
   const targetSearchParam = useMemo(
     () =>
@@ -108,28 +110,53 @@ const AtlasPage = () => {
     [targetSearchParam, setSearchParams]
   );
 
+  const handleAtlasTypeChanged = useCallback(
+    (viewType: "ROI" | "Tilescan") => {
+      setSearchParams((prev) => {
+        prev.set("atlasType", viewType);
+        return prev;
+      });
+    },
+    [setSearchParams]
+  );
+
   const baseImagePath = data.atlas?.atlasImage ?? null;
 
   return (
     <VStack alignItems='start'>
       <HStack w='100%'>
         <Heading>Atlas</Heading>
-        <CopyAtlasPathButton baseImagePath={baseImagePath} fullPath={!(data.dataCollectionGroup.experimentTypeName === "CLEM")}/>
+        <CopyAtlasPathButton
+          baseImagePath={baseImagePath}
+          fullPath={!(data.dataCollectionGroup.experimentTypeName === "CLEM")}
+        />
         {data.dataCollectionGroup.experimentTypeName === "CLEM" ? (
-          <ColourChannelSelector onChange={setColours} selectedColours={colours} baseImagePath={data.atlas?.atlasImage ?? null}/>
+          <ColourChannelSelector
+            onChange={setColours}
+            selectedColours={colours}
+            baseImagePath={data.atlas?.atlasImage ?? null}
+          />
         ) : (
-          <HStack gap='1em'>
+          <HStack gap='2em'>
+            <ButtonGroup size='md' isAttached variant='outline'>
+              <Button isActive={atlasType === "ROI"} aria-pressed={atlasType === "ROI"} onClick={() => handleAtlasTypeChanged("ROI")}>
+                ROI
+              </Button>
+              <Button
+                isActive={atlasType === "Tilescan"}
+                aria-pressed={atlasType === "Tilescan"}
+                onClick={() => handleAtlasTypeChanged("Tilescan")}
+              >
+                Tiles
+              </Button>
+            </ButtonGroup>
             <Link href={`../${params.groupId}/atlas-correlation`}>
               <Button>Correlate</Button>
             </Link>
-            <Checkbox
-              defaultChecked={searchParams.get(targetSearchParam) === "true"}
-              onChange={handleCheck}
-              size='lg'
-            >
+            <Checkbox defaultChecked={searchParams.get(targetSearchParam) === "true"} onChange={handleCheck} size='lg'>
               Hide{" "}
               {["Tomography", "Lamella Tomography", "Soft X-Ray Tomography"].includes(
-                data.dataCollectionGroup.experimentTypeName!
+                data.dataCollectionGroup.experimentTypeName!,
               )
                 ? "empty search maps"
                 : "uncollected grid squares"}
@@ -146,11 +173,11 @@ const AtlasPage = () => {
           colours={data.dataCollectionGroup.experimentTypeName === "CLEM" ? colours : null}
         />
         {["Tomography", "Lamella Tomography", "Soft X-Ray Tomography", "FIB"].includes(
-          data.dataCollectionGroup.experimentTypeName!
+          data.dataCollectionGroup.experimentTypeName!,
         ) ? (
-          <SearchMap gridSquare={selectedGridSquare} scalingFactor={scalingFactor}/>
+          <SearchMap gridSquare={selectedGridSquare} scalingFactor={scalingFactor} />
         ) : data.dataCollectionGroup.experimentTypeName === "CLEM" ? (
-          <ClemROIs gridSquare={selectedGridSquare}/>
+          <ClemROIs gridSquare={selectedGridSquare} />
         ) : (
           <GridSquare gridSquare={selectedGridSquare} />
         )}

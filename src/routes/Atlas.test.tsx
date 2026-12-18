@@ -81,6 +81,15 @@ describe("Atlas", () => {
     await waitFor(() => expect(router.state.location.search).toBe("?hideEmptySearchMaps=false"));
   });
 
+  it("should should update search if tilescan is selected", async () => {
+    const { router } = renderWithRoute(<AtlasPage />, baseLoader);
+
+    const button = await screen.findByText("Tiles");
+
+    fireEvent.click(button);
+    await waitFor(() => expect(router.state.location.search).toBe("?atlasType=Tilescan"));
+  });
+
   it("should display search map if experiment type is tomography", async () => {
     renderWithRoute(<AtlasPage />, () => ({
       ...baseLoaderDict,

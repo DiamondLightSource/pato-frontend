@@ -33,6 +33,7 @@ const queryBuilder = (groupId: string, request: Request) => {
       groupId,
       urlObj.searchParams.get("hideSquares"),
       urlObj.searchParams.get("hideEmptySearchMaps"),
+      urlObj.searchParams.get("atlasType")
     ],
     queryFn: () => getAtlasData(groupId, urlObj.searchParams),
     staleTime: 60000,
