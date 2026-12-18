@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.41.0 (18/12/2026)
+
+**Added**
+
+- Add ROI/tiles selector
+
 ## v1.40.2 (23/11/2026)
 
 **Added**
